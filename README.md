@@ -1,4 +1,4 @@
-﻿# Smart Parking Slot Allocator
+# Smart Parking Slot Allocator
 
 A Java-based Smart Parking Slot Allocation and Management System designed to streamline vehicle entry and exit, automate category-based parking allocation, monitor slot availability, calculate parking fees, and generate occupancy reports. The application provides both graphical and console interfaces backed by a shared MySQL database.
 
@@ -98,7 +98,7 @@ Partial hours are rounded up to the next billable hour.
 
 Ensure the following software is installed:
 
-- JDK 21 or later
+- JDK 21
 - Apache Maven
 - MySQL Server 8.0 or later
 - MySQL Workbench (recommended)
@@ -116,7 +116,9 @@ cd Smart-Parking-Slot-Allocator
 
 1. Open MySQL Workbench.
 2. Open `database/Smart_Parking_Slot_Allocator.sql`.
-3. Execute the SQL script to create the required database, tables, parking areas, and initial parking slots.
+3. Execute the SQL script to create the smart_parking_db database and its four tables.
+4. Verify the database structure using the verification queries included in the script.
+5. Launch the application and use the **Parking Areas** interface to create parking areas and their slots.
 
 ### 3. Configure Database Credentials
 
@@ -169,6 +171,7 @@ The following scenarios have been verified:
 - Successful vehicle entry and automatic slot allocation.
 - Successful vehicle exit and slot release.
 - Duplicate active vehicle entry prevention.
+- Rejection when the parking area is full.
 - Rejection when no compatible parking slot is available.
 - Invalid vehicle exit handling.
 - Parking fee calculation, including partial-hour billing.
@@ -218,6 +221,10 @@ Smart-Parking-Slot-Allocator/
 │       │   │   └── ConsoleApp.java
 │       │   ├── dao/
 │       │   ├── database/
+│       │   │   ├── DBConnection.java
+│       │   │   ├── DBConnectionTest.java
+│       │   │   ├── ParkingFlowTest.java
+│       │   │   └── ParkingReportTest.java
 │       │   ├── model/
 │       │   ├── service/
 │       │   ├── ui/
